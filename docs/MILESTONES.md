@@ -29,7 +29,7 @@ Goal: a client can log in at the portal with a login Danish created in Core, and
   `POST /api/portal/auth/login`, `POST /api/portal/auth/logout`, `GET /api/portal/me`,
   `POST /api/portal/auth/passcode`. Lockout after 5 fails for 15 minutes, per-IP rate limit, events logged.
   Done when: every case in PORTAL-API.md "Auth" answers as written (test with curl or a script).
-- [ ] **M1.5 [Core] Clients area (admin)**
+- [x] **M1.5 [Core] Clients area (admin)**
   Nav item **Clients**. List, create client (optionally linked to a CRM lead), client page with: create login
   (passcode generated and shown once with a Copy button), reset passcode, disable login, last login.
   Done when: Danish can create a client and a login in the UI.
