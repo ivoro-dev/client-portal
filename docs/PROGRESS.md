@@ -10,7 +10,7 @@ summary line each).
 | --- | --- |
 | Next.js 16.4.6 scaffold (port 3001), brand CSS from Core, placeholder home page | Done, installed, runs on 3001 |
 | Docs: PLAN, MILESTONES, PORTAL-API, this file | Done |
-| Milestone 1: Foundation and login | M1.1 to M1.3 done |
+| Milestone 1: Foundation and login | M1.1 to M1.4 done |
 | Milestone 2: Projects, milestones and updates | Not started |
 | Milestone 3: Approvals, requests and files | Not started |
 | Milestone 4: Hardening and launch | Not started |
@@ -18,7 +18,7 @@ summary line each).
 
 ## Next task
 
-**M1.4 [Core] Auth endpoints** (see `docs/MILESTONES.md`).
+**M1.5 [Core] Clients area (admin)** (see `docs/MILESTONES.md`).
 
 ## Handoff
 
@@ -32,6 +32,14 @@ Overwrite this section at every checkpoint (see CLAUDE.md). If a session ends mi
 
 ## Log
 
+### 5 Dec 2026 (M1.4 auth endpoints, Core)
+
+- Core now serves login, logout, me and passcode under `/api/portal/`.
+- PORTAL-API changed: login must send `x-portal-client-ip` (noted on M1.6); `400 bad_request`, `500 server_error`;
+  `423 locked` also on passcode change, `retryAt` inside `error`; unknown usernames lock like real ones.
+- Checked: 41 unit tests and 34 live checks in Core passed (test rows removed), `tsc` and `eslint` clean.
+- For M4.4: Core must run as a single instance (see Core's PROGRESS "Client portal API").
+
 ### 5 Dec 2026 (M1.3 auth library and guard, Core; one project per client)
 
 - Decision: one client has one project (PLAN, MILESTONES M2.1/M2.2/M2.5, PORTAL-API note updated). API paths unchanged.
@@ -39,7 +47,6 @@ Overwrite this section at every checkpoint (see CLAUDE.md). If a session ends mi
   now lets `/api/portal/*` past the admin login. Details in Core's PROGRESS.
 - Checked: 15 unit tests, the guard against the live database (6 checks, test rows removed), proxy status codes on
   the running dev server, `tsc` and `eslint` clean in Core.
-- Core changes are not committed yet.
 
 ### 5 Dec 2026 (M1.2 clients and logins, Core)
 
@@ -47,7 +54,6 @@ Overwrite this section at every checkpoint (see CLAUDE.md). If a session ends mi
   applied to the live project. DB types updated. Details in Core's PROGRESS.
 - Checked: 26 live checks (access, constraints, defaults, delete behaviour) passed and test rows were removed;
   RLS on with no policies; `tsc` and `eslint` clean in Core.
-- Core changes are not committed yet.
 
 ### 5 Dec 2026 (M1.1 repo and env)
 

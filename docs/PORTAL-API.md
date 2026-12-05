@@ -9,6 +9,10 @@ then the portal, in the same session if you can. Log the change in both apps' PR
 - Header `x-portal-secret: <PORTAL_API_SECRET>` on every request. Wrong or missing: `401 bad_secret`.
 - Header `Authorization: Bearer <session token>` on every request except login. Missing, unknown, expired or
   revoked: `401 no_session`. Disabled user: `401 disabled`.
+- Login only: header `x-portal-client-ip: <visitor's IP>`, set by the portal server. Without it, all callers share
+  one rate limit.
+- Any route: a body that is not JSON, or has a field missing, not text or too long: `400 bad_request`. A failure in
+  Core: `500 server_error`.
 - JSON in, JSON out. Dates are ISO strings in UTC. Money is integer cents plus a currency code.
 - A record that belongs to another client returns `404 not_found` (never 403, so ids leak nothing).
 
@@ -27,10 +31,20 @@ Error shape:
 | `POST /api/portal/auth/login` | `{ username, passcode }` | `200 { token, expiresAt, mustChangePasscode }` | `401 wrong_details`, `423 locked` (`retryAt`), `401 disabled`, `429 rate_limited` |
 | `POST /api/portal/auth/logout` | none | `204` (revokes this session) | `401 no_session` |
 | `GET /api/portal/me` | none | `200 { user: { displayName, username, mustChangePasscode }, client: { name, company } }` | `401` |
-| `POST /api/portal/auth/passcode` | `{ current, next }` | `204` (other sessions revoked) | `401 wrong_details`, `400 weak_passcode` |
+| `POST /api/portal/auth/passcode` | `{ current, next }` | `204` (other sessions revoked) | `401 wrong_details`, `423 locked` (`retryAt`), `400 weak_passcode` |
 
 Rules: username is trimmed and lowercased. Passcode at least 10 characters. 5 wrong tries lock the username for
 15 minutes. Max 20 login tries per IP per 15 minutes. Wrong username and wrong passcode give the same answer.
+
+- Unknown usernames lock like real ones. `401 disabled` is only answered after a correct passcode.
+- Failed tries do not expire on their own: a right passcode or a finished lock resets the count.
+- A wrong `current` on `/auth/passcode` counts toward the same lockout.
+- `weak_passcode`: under 10 or over 200 characters, or `next` equal to `current`.
+- `retryAt` sits inside `error`:
+
+```json
+{ "error": { "code": "locked", "message": "Too many wrong tries. Please wait 15 minutes and try again.", "retryAt": "2026-12-05T12:15:00.000Z" } }
+```
 
 Checks for M1.8: right login; wrong passcode; unknown username (same answer); 6th wrong try locked; disabled
 user; expired token; revoked token after logout; bad secret; passcode change revokes other sessions.

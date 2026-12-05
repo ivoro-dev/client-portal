@@ -25,7 +25,7 @@ Goal: a client can log in at the portal with a login Danish created in Core, and
   `src/features/portal/guard.ts`: checks `x-portal-secret` (constant-time compare), loads the session from the
   Bearer token, returns `{ user, client }` or a 401. Shared error shape from PORTAL-API.md.
   Done when: unit checks for hash/verify, wrong secret, expired and revoked token all pass.
-- [ ] **M1.4 [Core] Auth endpoints**
+- [x] **M1.4 [Core] Auth endpoints**
   `POST /api/portal/auth/login`, `POST /api/portal/auth/logout`, `GET /api/portal/me`,
   `POST /api/portal/auth/passcode`. Lockout after 5 fails for 15 minutes, per-IP rate limit, events logged.
   Done when: every case in PORTAL-API.md "Auth" answers as written (test with curl or a script).
@@ -35,7 +35,8 @@ Goal: a client can log in at the portal with a login Danish created in Core, and
   Done when: Danish can create a client and a login in the UI.
 - [ ] **M1.6 [Portal] Shell and Core client**
   Copy Core's UI kit (`form.tsx`, `toast.tsx`, `brand/monogram.tsx`) and brand styles. `src/lib/core.ts`
-  (server-only `fetch` wrapper that adds both headers and maps errors). `src/lib/env.ts` checks env on start.
+  (server-only `fetch` wrapper that adds both headers and maps errors;
+  on login it also sends the visitor's IP as `x-portal-client-ip`). `src/lib/env.ts` checks env on start.
   Done when: a dev page can call `GET /api/portal/me` and shows the 401 nicely.
 - [ ] **M1.7 [Portal] Login, session, logout, first-login passcode**
   `/login`, `/welcome` (set new passcode), cookie `ivoro_portal`, `src/proxy.ts` sends logged-out visitors to
@@ -107,6 +108,7 @@ Goal: safe, polished, live at portal.ivoro.dev, ready for the first real client.
 - [ ] **M4.3 [Portal] Polish pass**
   Empty states, skeletons, error toasts, 390 px mobile, keyboard use, `/help` page with plain instructions.
 - [ ] **M4.4 [Both] Deploy**
+  Core must run as one instance (its login limits queue in memory), or move those counts into the database first.
   Portal deployed (same host as Core), domain `portal.ivoro.dev`, env set on both, production smoke test with a
   test client, then delete the test client.
 - [ ] **M4.5 [Core] Onboarding kit**
