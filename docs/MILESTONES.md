@@ -38,7 +38,7 @@ Goal: a client can log in at the portal with a login Danish created in Core, and
   (server-only `fetch` wrapper that adds both headers and maps errors;
   on login it also sends the visitor's IP as `x-portal-client-ip`). `src/lib/env.ts` checks env on start.
   Done when: a dev page can call `GET /api/portal/me` and shows the 401 nicely.
-- [ ] **M1.7 [Portal] Login, session, logout, first-login passcode**
+- [x] **M1.7 [Portal] Login, session, logout, first-login passcode**
   `/login`, `/welcome` (set new passcode), cookie `ivoro_portal`, `src/proxy.ts` sends logged-out visitors to
   `/login`, logout button. Clear messages for wrong details, lockout and disabled login.
   Done when: full flow works in the browser: login, forced passcode change, logout, login again.

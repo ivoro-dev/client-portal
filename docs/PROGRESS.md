@@ -10,7 +10,8 @@ summary line each).
 | --- | --- |
 | Next.js 16.4.6 scaffold (port 3001), brand CSS from Core, placeholder home page | Done, installed, runs on 3001 |
 | Docs: PLAN, MILESTONES, PORTAL-API, this file | Done |
-| Milestone 1: Foundation and login | M1.1 to M1.6 done |
+| Milestone 1: Foundation and login | M1.1 to M1.7 done |
+| `/login`, `/welcome`, logout, placeholder `/` | Done, checked in the browser |
 | UI kit, env check, Core client (`src/lib/core.ts`), `/dev/me` check page, `npm test` | Done |
 | Milestone 2: Projects, milestones and updates | Not started |
 | Milestone 3: Approvals, requests and files | Not started |
@@ -19,7 +20,7 @@ summary line each).
 
 ## Next task
 
-**M1.7 [Portal] Login, session, logout, first-login passcode** (see `docs/MILESTONES.md`).
+**M1.8 [Both] Milestone 1 check** (see `docs/MILESTONES.md`).
 
 ## Handoff
 
@@ -32,6 +33,20 @@ Overwrite this section at every checkpoint (see CLAUDE.md). If a session ends mi
 - Open questions for Danish: none
 
 ## Log
+
+### 6 Dec 2026 (M1.7 login, first-login passcode, logout)
+
+- `/login`, `/welcome`, logout and a placeholder `/` (client name) until M2. Logic in `src/features/auth`.
+  Design and plan in `docs/superpowers/`. No contract change.
+- A cookie is not proof of login: `src/proxy.ts` only turns away visitors without one, and every protected page
+  calls `requireClient()` (asks Core). New pages must do the same.
+- The portal trims spaces around every passcode it sends.
+- Checked: 29 unit tests, `tsc`, `eslint`, `next build`. In the browser against Core: logged out to `/login`, wrong
+  passcode, forced change (mismatch, too short, saved), old passcode refused, new one lands on `/`, logout, reset in
+  Core while logged in, disable while logged in and at login, lockout message, passcode pasted with spaces. Test
+  client removed.
+- 390 px was checked in a 390 px frame (the browser window would not resize): no sideways scroll.
+- Not checked: the unreachable-Core message on screen (unit tested), a real phone, the `Secure` cookie on https (M4.4).
 
 ### 6 Dec 2026 (M1.6 shell and Core client)
 
