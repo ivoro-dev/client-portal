@@ -10,7 +10,7 @@ summary line each).
 | --- | --- |
 | Next.js 16.4.6 scaffold (port 3001), brand CSS from Core, placeholder home page | Done, installed, runs on 3001 |
 | Docs: PLAN, MILESTONES, PORTAL-API, this file | Done |
-| Milestone 1: Foundation and login | M1.1 done |
+| Milestone 1: Foundation and login | M1.1 and M1.2 done |
 | Milestone 2: Projects, milestones and updates | Not started |
 | Milestone 3: Approvals, requests and files | Not started |
 | Milestone 4: Hardening and launch | Not started |
@@ -18,7 +18,7 @@ summary line each).
 
 ## Next task
 
-**M1.2 [Core] Migration: clients and logins** (see `docs/MILESTONES.md`).
+**M1.3 [Core] Portal auth library and API guard** (see `docs/MILESTONES.md`).
 
 ## Handoff
 
@@ -31,6 +31,14 @@ Overwrite this section at every checkpoint (see CLAUDE.md). If a session ends mi
 - Open questions for Danish: confirm "one client can have several projects" (PLAN, Decisions)
 
 ## Log
+
+### 5 Dec 2026 (M1.2 clients and logins, Core)
+
+- Core migration `20261205000000_portal_clients.sql`: `clients`, `portal_users`, `portal_sessions`, `portal_events`,
+  applied to the live project. DB types updated. Details in Core's PROGRESS.
+- Checked: 26 live checks (access, constraints, defaults, delete behaviour) passed and test rows were removed;
+  RLS on with no policies; `tsc` and `eslint` clean in Core.
+- Core changes are not committed yet.
 
 ### 5 Dec 2026 (M1.1 repo and env)
 

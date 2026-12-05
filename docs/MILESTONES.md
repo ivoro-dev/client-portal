@@ -16,7 +16,7 @@ Goal: a client can log in at the portal with a login Danish created in Core, and
   `git init` in this repo and a first commit. Add `PORTAL_API_SECRET` to both apps' `.env.local` and Core's
   `.env.example`. Run `npm install` and `npm run dev` here (port 3001) with Core running on 3000.
   Done when: both apps run side by side, git has a first commit.
-- [ ] **M1.2 [Core] Migration: clients and logins**
+- [x] **M1.2 [Core] Migration: clients and logins**
   New migration with `clients`, `portal_users`, `portal_sessions`, `portal_events` (see PLAN data model), RLS on,
   no policies, grants revoked. Update hand-written DB types. Apply with the CLI (Core's PROGRESS explains how).
   Done when: tables exist in the live project, `tsc` clean in Core.
