@@ -86,3 +86,8 @@ export function visitorIp(headers: Headers): string | undefined {
   const ip = headers.get("x-real-ip")?.trim() || headers.get("x-forwarded-for")?.split(",").at(-1)?.trim();
   return ip || undefined;
 }
+
+export const logout = (token: string) => callCore<undefined>("/api/portal/auth/logout", { method: "POST", token });
+
+export const changePasscode = (token: string, input: { current: string; next: string }) =>
+  callCore<undefined>("/api/portal/auth/passcode", { method: "POST", token, body: input });
