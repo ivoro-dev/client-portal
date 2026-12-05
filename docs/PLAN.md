@@ -61,7 +61,7 @@ Rules:
 | `clients` | A paying client (a company) | `id`, `lead_id` (nullable, link to CRM lead), `name`, `company`, `archived_at` |
 | `portal_users` | A person who can log in | `client_id`, `username` (unique, lowercase), `passcode_hash`, `display_name`, `email`, `must_change_passcode`, `failed_attempts`, `locked_until`, `last_login_at`, `disabled_at` |
 | `portal_sessions` | Login sessions | `portal_user_id`, `token_hash`, `expires_at`, `revoked_at`, `last_seen_at` |
-| `projects` | One piece of work for a client | `client_id`, `name`, `status` (planning, active, paused, done), `phase`, `next_step`, `started_on`, `target_date` |
+| `projects` | The client's piece of work, one per client | `client_id` (unique), `name`, `status` (planning, active, paused, done), `phase`, `next_step`, `started_on`, `target_date` |
 | `milestones` | Paid steps of a project | `project_id`, `position`, `title`, `scope`, `amount_cents`, `currency`, `status` (planned, in_progress, awaiting_approval, approved), `payment_status` (unpaid, invoiced, paid), `payment_url`, `due_on`, `paid_on` |
 | `updates` | Progress posts | `project_id`, `body`, `published_at` |
 | `needs` | "What we need from you" items | `project_id`, `title`, `details`, `status` (open, sent, done), `due_on` |
@@ -86,7 +86,7 @@ and, where cheap, in DB triggers. Never branch code on a label.
 | Updates | `/p/[projectId]/updates` | Progress posts, newest first |
 | Help | `/help` | How to use the portal, how to reach us |
 
-A client with one project lands straight on its overview. With more, a project switcher sits in the header.
+Each client has one project, so login lands straight on its overview. There is no project switcher.
 
 ## Core side (v1)
 
@@ -99,7 +99,7 @@ A new **Clients** area in Core's nav: client list, client page (logins, projects
 | --- | --- | --- |
 | 4 Dec 2026 | Separate Next.js app at portal.ivoro.dev, same stack and versions as Core (Next 16.4.6, React 19.3, Tailwind 4.3) | Separate host was asked for; same stack keeps code and UI kit shareable |
 | 4 Dec 2026 | Portal has no DB keys; it calls Core's `/api/portal/*` | A break-in on the public app cannot reach the CRM |
-| 4 Dec 2026 | One client can have several projects | Business HQ modules get added over time. **Assumption, confirm with Danish** |
+| 5 Dec 2026 | One client has one project (replaces the 4 Dec assumption of several) | Keep it simple for now. Lifting it later means dropping one unique rule and adding a switcher |
 | 4 Dec 2026 | Username + passcode set by Danish, hashed with scrypt, forced change on first login | Requested by Danish; no email system needed in v1 |
 | 4 Dec 2026 | No chat in the portal | Would become one more inbox to watch; conversations stay on email or WhatsApp |
 | 4 Dec 2026 | Payments are links (Wise, Payoneer, Stripe link, etc.) plus a Paid flag set by Danish | No payment engine to build or maintain |

@@ -37,6 +37,8 @@ user; expired token; revoked token after logout; bad secret; passcode change rev
 
 ## Projects, milestones, updates (Milestone 2)
 
+A client has at most one project, so `projects` holds zero or one item.
+
 | Method and path | Success |
 | --- | --- |
 | `GET /api/portal/projects` | `200 { projects: [{ id, name, status }] }` |

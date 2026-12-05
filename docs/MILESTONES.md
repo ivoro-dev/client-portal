@@ -20,7 +20,7 @@ Goal: a client can log in at the portal with a login Danish created in Core, and
   New migration with `clients`, `portal_users`, `portal_sessions`, `portal_events` (see PLAN data model), RLS on,
   no policies, grants revoked. Update hand-written DB types. Apply with the CLI (Core's PROGRESS explains how).
   Done when: tables exist in the live project, `tsc` clean in Core.
-- [ ] **M1.3 [Core] Portal auth library and API guard**
+- [x] **M1.3 [Core] Portal auth library and API guard**
   `src/features/portal/auth.ts`: scrypt hash and verify, random session token, SHA-256 token hash.
   `src/features/portal/guard.ts`: checks `x-portal-secret` (constant-time compare), loads the session from the
   Bearer token, returns `{ user, client }` or a 401. Shared error shape from PORTAL-API.md.
@@ -50,17 +50,17 @@ Goal: a client can log in at the portal with a login Danish created in Core, and
 Goal: the client sees their project, its milestones with payment status, and progress updates.
 
 - [ ] **M2.1 [Core] Migration: projects, milestones, updates**
-  Tables from PLAN, position ordering for milestones, money as integer cents. Types updated.
+  Tables from PLAN (`projects.client_id` unique: one project per client), position ordering for milestones, money as integer cents. Types updated.
 - [ ] **M2.2 [Core] Admin: projects and milestones**
-  On the client page: add/edit projects (status, phase, next step, dates). Project page: milestone editor
+  On the client page: add/edit the client's one project (status, phase, next step, dates). Project page: milestone editor
   (add, reorder, edit scope, amount, status, payment link, mark paid with date).
 - [ ] **M2.3 [Core] Admin: updates composer**
   Write, edit, publish and unpublish updates on the project page.
 - [ ] **M2.4 [Core] API: projects, milestones, updates**
   `GET /api/portal/projects`, `GET /api/portal/projects/:id`, `.../milestones`, `.../updates`. Scoped to the
   session's client; another client's id returns 404.
-- [ ] **M2.5 [Portal] Project switcher and Overview**
-  Header switcher when there is more than one project; single project goes straight to its overview. Overview:
+- [ ] **M2.5 [Portal] Overview**
+  Login goes straight to the client's project overview (no switcher). Overview:
   phase, next step, current milestone, latest update (approvals and needs show as "coming soon" until M3).
 - [ ] **M2.6 [Portal] Milestones and payments page**
   Each milestone with scope, status chip, amount, Pay button (opens `payment_url` in a new tab), Paid date.
