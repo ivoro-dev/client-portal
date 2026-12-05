@@ -2,7 +2,7 @@
 
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { logout, visitorIp } from "@/lib/core";
+import { visitorIp } from "@/lib/core";
 import { sessionToken } from "./current";
 import { setPasscode, signIn, type FormState } from "./flow";
 import { cookieOptions, SESSION_COOKIE } from "./session";
@@ -26,12 +26,4 @@ export async function passcodeAction(_prev: FormState, form: FormData): Promise<
 
   (await cookies()).delete(SESSION_COOKIE);
   redirect(result.endedTo);
-}
-
-export async function logoutAction() {
-  const token = await sessionToken();
-  // The cookie goes whatever Core answers: the visitor asked to be logged out of this browser.
-  if (token) await logout(token);
-  (await cookies()).delete(SESSION_COOKIE);
-  redirect("/login");
 }

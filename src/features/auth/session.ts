@@ -14,6 +14,6 @@ export const cookieOptions = (expiresAt: string, production: boolean) => ({
 
 /** Turns away visitors with no cookie. /dev pages exist only outside production. */
 export function needsLogin(pathname: string, hasCookie: boolean, production: boolean) {
-  if (hasCookie || pathname === "/login") return false;
+  if (hasCookie || pathname === "/login" || pathname === "/logout") return false;
   return production || !pathname.startsWith("/dev/");
 }

@@ -7,6 +7,8 @@ test("only visitors with no cookie are sent to login", () => {
   assert.equal(needsLogin("/welcome", false, true), true);
   assert.equal(needsLogin("/", true, true), false);
   assert.equal(needsLogin("/login", false, true), false);
+  // Logging out with an expired cookie must still reach the route.
+  assert.equal(needsLogin("/logout", false, true), false);
   assert.equal(needsLogin("/dev/me", false, false), false);
   assert.equal(needsLogin("/dev/me", false, true), true);
 });

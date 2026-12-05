@@ -45,6 +45,12 @@ Overwrite this section at every checkpoint (see CLAUDE.md). If a session ends mi
   passcode, forced change (mismatch, too short, saved), old passcode refused, new one lands on `/`, logout, reset in
   Core while logged in, disable while logged in and at login, lockout message, passcode pasted with spaces. Test
   client removed.
+- Review fix: logout is now a plain form post to `POST /logout` (`src/app/logout/route.ts`). With a Server Action
+  redirect, Next kept the previous page hidden in the document, client name included. Checked in the browser: gone
+  after logout, and Back stays on `/login`. **M2:** anything that ends a session must load a new page.
+- Left from the review (minor, look at in M1.8): logout waits up to 10 s if Core is down; `/welcome` shows its
+  heading before Core answers; no `/welcome` tests for locked, `bad_secret` or `weak_passcode`; the hidden username
+  field may be skipped by some password managers; the passcode fields all clear after an error.
 - 390 px was checked in a 390 px frame (the browser window would not resize): no sideways scroll.
 - Not checked: the unreachable-Core message on screen (unit tested), a real phone, the `Secure` cookie on https (M4.4).
 
