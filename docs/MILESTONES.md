@@ -33,7 +33,7 @@ Goal: a client can log in at the portal with a login Danish created in Core, and
   Nav item **Clients**. List, create client (optionally linked to a CRM lead), client page with: create login
   (passcode generated and shown once with a Copy button), reset passcode, disable login, last login.
   Done when: Danish can create a client and a login in the UI.
-- [ ] **M1.6 [Portal] Shell and Core client**
+- [x] **M1.6 [Portal] Shell and Core client**
   Copy Core's UI kit (`form.tsx`, `toast.tsx`, `brand/monogram.tsx`) and brand styles. `src/lib/core.ts`
   (server-only `fetch` wrapper that adds both headers and maps errors;
   on login it also sends the visitor's IP as `x-portal-client-ip`). `src/lib/env.ts` checks env on start.

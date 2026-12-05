@@ -1,0 +1,88 @@
+import "server-only";
+import { readEnv } from "./env";
+
+// The only way the portal talks to Core. Contract: docs/PORTAL-API.md (change that file first).
+// Calls never throw for anything Core or the network does: check `result.ok`.
+
+/** `message` is plain English and safe to show to the client. `status` is 0 if Core never answered. */
+export type CoreError = { status: number; code: string; message: string; retryAt?: string };
+export type CoreResult<T> = { ok: true; data: T } | { ok: false; error: CoreError };
+
+export type Me = {
+  user: { displayName: string; username: string; mustChangePasscode: boolean };
+  client: { name: string; company: string | null };
+};
+export type Login = { token: string; expiresAt: string; mustChangePasscode: boolean };
+
+const TIMEOUT_MS = 10_000;
+const TRY_AGAIN = "Something went wrong. Please try again in a few minutes.";
+
+type Options = { method?: "GET" | "POST"; token?: string; body?: unknown; visitorIp?: string };
+
+/** A 204 answers with `data: undefined`. */
+export async function callCore<T>(path: string, options: Options = {}): Promise<CoreResult<T>> {
+  const { method = "GET", token, body, visitorIp } = options;
+  const { coreUrl, apiSecret } = readEnv();
+
+  const headers: Record<string, string> = { "x-portal-secret": apiSecret };
+  if (token) headers.authorization = `Bearer ${token}`;
+  if (visitorIp) headers["x-portal-client-ip"] = visitorIp;
+  if (body !== undefined) headers["content-type"] = "application/json";
+
+  const failed = (status: number, code: string, cause: unknown): CoreResult<T> => {
+    // Never log headers or bodies: they hold the secret, tokens and passcodes.
+    console.error(`[core] ${method} ${path}: ${code} (${status})`, cause);
+    return { ok: false, error: { status, code, message: TRY_AGAIN } };
+  };
+
+  let response: Response;
+  let text: string;
+  try {
+    response = await fetch(coreUrl + path, {
+      method,
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+      cache: "no-store",
+      // A redirect would carry the secret to wherever it points.
+      redirect: "error",
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    text = await response.text();
+  } catch (e) {
+    return failed(0, "unreachable", e);
+  }
+
+  if (response.status === 204) return { ok: true, data: undefined as T };
+
+  let json: unknown;
+  try {
+    json = JSON.parse(text);
+  } catch (e) {
+    return failed(response.status, "bad_response", e);
+  }
+  if (response.ok) return { ok: true, data: json as T };
+
+  const error = (json as { error?: Partial<CoreError> } | null)?.error;
+  if (typeof error?.code !== "string" || typeof error.message !== "string") {
+    return failed(response.status, "bad_response", "not the error shape");
+  }
+  // The client can do nothing about a wrong secret, so it has to show up in the logs.
+  if (error.code === "bad_secret") console.error("[core] Core refused PORTAL_API_SECRET. Both apps need the same value.");
+  const { code, message, retryAt } = error;
+  return { ok: false, error: { status: response.status, code, message, ...(retryAt && { retryAt }) } };
+}
+
+export const getMe = (token?: string) => callCore<Me>("/api/portal/me", { token });
+
+/** Without the visitor's IP every visitor shares one rate limit, so pass `visitorIp(await headers())`. */
+export const login = (input: { username: string; passcode: string }, visitorIp: string | undefined) =>
+  callCore<Login>("/api/portal/auth/login", { method: "POST", body: input, visitorIp });
+
+/**
+ * The visitor's IP, from the headers of their request to the portal. The last `x-forwarded-for` entry is the one
+ * our own host added; the visitor can write the earlier ones. Check against the real host at deploy (M4.4).
+ */
+export function visitorIp(headers: Headers): string | undefined {
+  const ip = headers.get("x-real-ip")?.trim() || headers.get("x-forwarded-for")?.split(",").at(-1)?.trim();
+  return ip || undefined;
+}

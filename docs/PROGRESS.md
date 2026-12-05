@@ -4,21 +4,22 @@ Read this first in every session. It is the memory between sessions: chat histor
 Keep it short. "Handoff" is overwritten each time; "Log" only grows (roll entries older than 2 weeks into one
 summary line each).
 
-## Current state (5 Dec 2026)
+## Current state (6 Dec 2026)
 
 | Area | Status |
 | --- | --- |
 | Next.js 16.4.6 scaffold (port 3001), brand CSS from Core, placeholder home page | Done, installed, runs on 3001 |
 | Docs: PLAN, MILESTONES, PORTAL-API, this file | Done |
-| Milestone 1: Foundation and login | M1.1 to M1.4 done |
+| Milestone 1: Foundation and login | M1.1 to M1.6 done |
+| UI kit, env check, Core client (`src/lib/core.ts`), `/dev/me` check page, `npm test` | Done |
 | Milestone 2: Projects, milestones and updates | Not started |
 | Milestone 3: Approvals, requests and files | Not started |
 | Milestone 4: Hardening and launch | Not started |
-| Git | Repo on `main`, no remote |
+| Git | Branch `portal-m1-auth`, no remote |
 
 ## Next task
 
-**M1.5 [Core] Clients area (admin)** (see `docs/MILESTONES.md`).
+**M1.7 [Portal] Login, session, logout, first-login passcode** (see `docs/MILESTONES.md`).
 
 ## Handoff
 
@@ -31,6 +32,19 @@ Overwrite this section at every checkpoint (see CLAUDE.md). If a session ends mi
 - Open questions for Danish: none
 
 ## Log
+
+### 6 Dec 2026 (M1.6 shell and Core client)
+
+- Copied Core's `form.tsx`, `toast.tsx`, `monogram.tsx` and `utils.ts` (brand CSS was already identical).
+- `src/lib/core.ts`: `getMe(token)`, `login(input, ip)`, `visitorIp(headers)`. Calls return a result and do not throw
+  for Core or network errors; codes `unreachable` and `bad_response` are the portal's own. 10 s timeout, no cache,
+  redirects refused.
+- `src/lib/env.ts`: `CORE_API_URL` and `PORTAL_API_SECRET` are required; the server exits on start without them.
+- `/dev/me` shows Core's answer to a call with no session; 404 in production.
+- Visitor IP is `x-real-ip`, else the last `x-forwarded-for` entry. Check against the real host in M4.4.
+- Checked: 17 unit tests, `tsc`, `eslint`, `next build`; `/dev/me` showed `401 no_session` from the running Core in
+  the browser; production start gave `/dev/me` 404 and exited with code 1 when `CORE_API_URL` was empty.
+- Not checked: 390 px width (the browser window would not resize), the toast and the unreachable state on screen.
 
 ### 5 Dec 2026 (M1.4 auth endpoints, Core)
 

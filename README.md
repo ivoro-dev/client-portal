@@ -9,6 +9,7 @@ Tasks: `docs/MILESTONES.md`. Progress: `docs/PROGRESS.md`.
 npm install
 cp .env.example .env.local   # fill PORTAL_API_SECRET (same value as in Core)
 npm run dev                  # http://localhost:3001 (Core runs on 3000)
+npm test                     # unit tests
 ```
 
 ## Working on both apps
