@@ -14,13 +14,13 @@ summary line each).
 | `/login`, `/welcome`, logout, placeholder `/` | Done, checked in the browser |
 | UI kit, env check, Core client (`src/lib/core.ts`), `/dev/me` check page, `npm test` | Done |
 | Milestone 2: Projects, milestones and updates | M2.1 to M2.8 done (Milestone 2 complete) |
-| Milestone 3: Approvals, requests and files | M3.1 to M3.5 done |
+| Milestone 3: Approvals, requests and files | M3.1 to M3.6 done |
 | Milestone 4: Hardening and launch | Not started |
 | Git | Branch `portal-m1-auth`, no remote |
 
 ## Next task
 
-**M3.6 [Portal] What we need page** (see `docs/MILESTONES.md`).
+**M3.7 [Portal] Files page and Overview widgets** (see `docs/MILESTONES.md`).
 
 ## Handoff
 
@@ -33,6 +33,16 @@ Overwrite this section at every checkpoint (see CLAUDE.md). If a session ends mi
 - Open questions for Danish: none
 
 ## Log
+
+### 7 Dec 2026 (M3.6 what we need page)
+
+- `/p/[projectId]/needs`: open needs first, then sent, then done. Each card has details, due date, its files (download through
+  `/files/[id]/download`), **Upload a file** (browser PUTs straight to the signed URL, then the portal confirms with Core) and
+  **Mark as sent**. Done needs are read only. Nav has a "What we need" link. No contract change.
+- Code: `features/needs/` (`upload.ts` pure and tested, `actions.ts`, `need-upload.tsx`, `need-card.tsx`, `needs.tsx`),
+  `getNeeds`, `markNeedSent`, `startUpload`, `completeUpload` in `lib/core.ts`.
+- Checked: `npm test` 43 passed (3 new), `tsc` and `eslint` clean. **Not run in a browser**: no real upload, Mark as sent,
+  390 px, light mode, `next build`. Browser PUT to the signed URL from the portal origin is untested (Core's admin does the same).
 
 ### 7 Dec 2026 (M3.5 approvals page)
 

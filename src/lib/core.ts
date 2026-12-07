@@ -167,3 +167,27 @@ export const decideApproval = (token: string, id: string, input: { decision: "ap
 
 export const getDownloadUrl = (token: string, fileId: string) =>
   callCore<{ url: string; expiresAt: string }>(`/api/portal/files/${encodeURIComponent(fileId)}/download`, { token });
+
+export type NeedStatus = "open" | "sent" | "done";
+export type Need = {
+  id: string;
+  title: string;
+  details: string | null;
+  status: NeedStatus;
+  dueOn: string | null;
+  files: PortalFile[];
+};
+
+export const getNeeds = (token: string, projectId: string) =>
+  callCore<{ needs: Need[] }>(`/api/portal/projects/${encodeURIComponent(projectId)}/needs`, { token });
+
+export const markNeedSent = (token: string, id: string) =>
+  callCore<{ need: Need }>(`/api/portal/needs/${encodeURIComponent(id)}/sent`, { method: "POST", token });
+
+export type UploadStart = { fileId: string; uploadUrl: string; token: string };
+
+export const startUpload = (token: string, input: { projectId: string; needId?: string; name: string; sizeBytes: number; mime: string }) =>
+  callCore<UploadStart>("/api/portal/files/upload-url", { method: "POST", token, body: input });
+
+export const completeUpload = (token: string, fileId: string) =>
+  callCore<{ file: PortalFile }>(`/api/portal/files/${encodeURIComponent(fileId)}/complete`, { method: "POST", token });

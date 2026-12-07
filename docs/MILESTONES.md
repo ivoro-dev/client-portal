@@ -89,7 +89,7 @@ Goal: the client approves work, sends what we need, and exchanges files.
 - [x] **M3.5 [Portal] Approvals page**
   Pending first. Approve, or Request changes with a required note. Confirm before sending. Decided ones show
   who decided and when.
-- [ ] **M3.6 [Portal] What we need page**
+- [x] **M3.6 [Portal] What we need page**
   Checklist, upload files into a need, "Mark as sent".
 - [ ] **M3.7 [Portal] Files page and Overview widgets**
   Files list with download, upload outside a need. Overview now shows real pending approvals and open needs.
