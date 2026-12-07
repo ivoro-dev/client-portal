@@ -10,6 +10,7 @@ export function PortalShell({ children, projectId }: { children: React.ReactNode
         { href: `/p/${projectId}/milestones`, label: "Milestones" },
         { href: `/p/${projectId}/approvals`, label: "Approvals" },
         { href: `/p/${projectId}/needs`, label: "What we need" },
+        { href: `/p/${projectId}/files`, label: "Files" },
         { href: `/p/${projectId}/updates`, label: "Updates" },
       ]
     : [];

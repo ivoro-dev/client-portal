@@ -91,7 +91,7 @@ Goal: the client approves work, sends what we need, and exchanges files.
   who decided and when.
 - [x] **M3.6 [Portal] What we need page**
   Checklist, upload files into a need, "Mark as sent".
-- [ ] **M3.7 [Portal] Files page and Overview widgets**
+- [x] **M3.7 [Portal] Files page and Overview widgets**
   Files list with download, upload outside a need. Overview now shows real pending approvals and open needs.
 - [ ] **M3.8 [Both] Milestone 3 check**
   Upload and download both ways, 25 MB limit, wrong client cannot get a signed URL, double decision refused.

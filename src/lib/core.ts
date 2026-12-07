@@ -191,3 +191,6 @@ export const startUpload = (token: string, input: { projectId: string; needId?: 
 
 export const completeUpload = (token: string, fileId: string) =>
   callCore<{ file: PortalFile }>(`/api/portal/files/${encodeURIComponent(fileId)}/complete`, { method: "POST", token });
+
+export const getFiles = (token: string, projectId: string) =>
+  callCore<{ files: PortalFile[] }>(`/api/portal/projects/${encodeURIComponent(projectId)}/files`, { token });

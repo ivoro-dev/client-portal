@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { Card, Chip, EmptyState } from "@/components/ui/form";
 import type { ProjectOverview } from "@/lib/core";
 import { formatDate, formatMoney, MILESTONE_STATUS, PROJECT_STATUS, paymentLabel } from "./format";
 
 export function Overview({ data }: { data: ProjectOverview }) {
-  const { project, currentMilestone: milestone, latestUpdate } = data;
+  const { project, currentMilestone: milestone, latestUpdate, counts } = data;
   const dates = [
     project.startedOn && `Started ${formatDate(project.startedOn)}`,
     project.targetDate && `Target ${formatDate(project.targetDate)}`,
@@ -54,10 +55,10 @@ export function Overview({ data }: { data: ProjectOverview }) {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Card title="Approvals">
-          <p className="text-sm text-muted">Coming soon.</p>
+          <CountLink href={`/p/${project.id}/approvals`} count={counts.pendingApprovals} one="thing waiting for your yes" many="things waiting for your yes" none="Nothing waiting for you." />
         </Card>
         <Card title="What we need from you">
-          <p className="text-sm text-muted">Coming soon.</p>
+          <CountLink href={`/p/${project.id}/needs`} count={counts.openNeeds} one="thing we need from you" many="things we need from you" none="We have everything we need." />
         </Card>
       </div>
     </>
@@ -69,5 +70,14 @@ export function NoProject() {
     <EmptyState title="Your project is being set up">
       We have not added your project yet. It will show here as soon as it is ready.
     </EmptyState>
+  );
+}
+
+function CountLink({ href, count, one, many, none }: { href: string; count: number; one: string; many: string; none: string }) {
+  if (count === 0) return <p className="text-sm text-muted">{none}</p>;
+  return (
+    <Link href={href} className="text-sm text-body underline">
+      {count} {count === 1 ? one : many}
+    </Link>
   );
 }

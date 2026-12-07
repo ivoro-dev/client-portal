@@ -14,13 +14,13 @@ summary line each).
 | `/login`, `/welcome`, logout, placeholder `/` | Done, checked in the browser |
 | UI kit, env check, Core client (`src/lib/core.ts`), `/dev/me` check page, `npm test` | Done |
 | Milestone 2: Projects, milestones and updates | M2.1 to M2.8 done (Milestone 2 complete) |
-| Milestone 3: Approvals, requests and files | M3.1 to M3.6 done |
+| Milestone 3: Approvals, requests and files | M3.1 to M3.7 done |
 | Milestone 4: Hardening and launch | Not started |
 | Git | Branch `portal-m1-auth`, no remote |
 
 ## Next task
 
-**M3.7 [Portal] Files page and Overview widgets** (see `docs/MILESTONES.md`).
+**M3.8 [Both] Milestone 3 check** (see `docs/MILESTONES.md`).
 
 ## Handoff
 
@@ -33,6 +33,13 @@ Overwrite this section at every checkpoint (see CLAUDE.md). If a session ends mi
 - Open questions for Danish: none
 
 ## Log
+
+### 7 Dec 2026 (M3.7 files page and overview widgets)
+
+- `/p/[projectId]/files`: upload box (no need attached), one list of all ready files with "From Ivoro" or "From you", size, date, download.
+  Nav has a Files link. Overview Approvals and What we need cards now show the real counts from `counts`, linking to those pages.
+- Code: `features/needs/files.tsx`, `getFiles` in `lib/core.ts`, `features/projects/overview.tsx`. Upload reuses `NeedUpload`. No contract change.
+- Checked: `npm test` 43 passed, `tsc` and `eslint` clean. Not run in a browser (Danish will check at the M3.8 milestone check).
 
 ### 7 Dec 2026 (M3.6 what we need page)
 
