@@ -93,7 +93,7 @@ Goal: the client approves work, sends what we need, and exchanges files.
   Checklist, upload files into a need, "Mark as sent".
 - [x] **M3.7 [Portal] Files page and Overview widgets**
   Files list with download, upload outside a need. Overview now shows real pending approvals and open needs.
-- [ ] **M3.8 [Both] Milestone 3 check**
+- [x] **M3.8 [Both] Milestone 3 check**
   Upload and download both ways, 25 MB limit, wrong client cannot get a signed URL, double decision refused.
 
 ## Milestone 4: Hardening and launch

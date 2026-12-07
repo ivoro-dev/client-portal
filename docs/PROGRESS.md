@@ -14,13 +14,13 @@ summary line each).
 | `/login`, `/welcome`, logout, placeholder `/` | Done, checked in the browser |
 | UI kit, env check, Core client (`src/lib/core.ts`), `/dev/me` check page, `npm test` | Done |
 | Milestone 2: Projects, milestones and updates | M2.1 to M2.8 done (Milestone 2 complete) |
-| Milestone 3: Approvals, requests and files | M3.1 to M3.7 done |
+| Milestone 3: Approvals, requests and files | M3.1 to M3.8 done (Milestone 3 complete, browser check still to do) |
 | Milestone 4: Hardening and launch | Not started |
 | Git | Branch `portal-m1-auth`, no remote |
 
 ## Next task
 
-**M3.8 [Both] Milestone 3 check** (see `docs/MILESTONES.md`).
+**M4.1 [Both] Security pass** (see `docs/MILESTONES.md`).
 
 ## Handoff
 
@@ -33,6 +33,17 @@ Overwrite this section at every checkpoint (see CLAUDE.md). If a session ends mi
 - Open questions for Danish: none
 
 ## Log
+
+### 7 Dec 2026 (M3.8, Milestone 3 check)
+
+- Core: `npm test` 80 passed; `tsc` (source) and `eslint` clean; `tests/portal-requests.live.mjs` all ok against the dev server,
+  database and bucket. Added 5 checks for Ivoro to client: admin-side upload, client lists it ("From Ivoro"), client downloads
+  the bytes, another client gets 404, the client cannot `complete` Ivoro's file. Already covered: client upload with a real PUT,
+  download, 25 MB + 1 gives 413, cross-client 404 on every route (no signed URL), two simultaneous decisions (one 200, one 409), counts.
+  Test rows and objects removed (checked: 0 clients, empty bucket).
+- Portal: `npm test` 43 passed, `tsc` and `eslint` clean.
+- **Not done: the browser click-through** of Approvals, What we need, Files and the Overview counts (upload from the real
+  pages, Mark as sent, 390 px, light mode, `next build`). Danish said he will do it at the end of the milestone.
 
 ### 7 Dec 2026 (M3.7 files page and overview widgets)
 
