@@ -4,7 +4,7 @@ Read this first in every session. It is the memory between sessions: chat histor
 Keep it short. "Handoff" is overwritten each time; "Log" only grows (roll entries older than 2 weeks into one
 summary line each).
 
-## Current state (6 Dec 2026)
+## Current state (7 Dec 2026)
 
 | Area | Status |
 | --- | --- |
@@ -14,13 +14,13 @@ summary line each).
 | `/login`, `/welcome`, logout, placeholder `/` | Done, checked in the browser |
 | UI kit, env check, Core client (`src/lib/core.ts`), `/dev/me` check page, `npm test` | Done |
 | Milestone 2: Projects, milestones and updates | M2.1 to M2.8 done (Milestone 2 complete) |
-| Milestone 3: Approvals, requests and files | Not started |
+| Milestone 3: Approvals, requests and files | M3.1 to M3.5 done |
 | Milestone 4: Hardening and launch | Not started |
 | Git | Branch `portal-m1-auth`, no remote |
 
 ## Next task
 
-**M3.1 [Core] Migration and storage** (see `docs/MILESTONES.md`).
+**M3.6 [Portal] What we need page** (see `docs/MILESTONES.md`).
 
 ## Handoff
 
@@ -33,6 +33,39 @@ Overwrite this section at every checkpoint (see CLAUDE.md). If a session ends mi
 - Open questions for Danish: none
 
 ## Log
+
+### 7 Dec 2026 (M3.5 approvals page)
+
+- `/p/[projectId]/approvals`: waiting ones first, each with Approve and Request changes. Either opens a note box with a confirm
+  button and Cancel (note optional for approve, required for changes, 2000 chars). Decided ones show who, when and the note.
+  A link shows as "Open link" (http/https only); an attached file goes through `/files/[id]/download`, which asks Core for the
+  5-minute signed link and redirects. Nav has an Approvals link. No contract change. A 409 refreshes the list.
+- Code: `features/approvals/` (`decision.ts` pure and tested, `actions.ts`, `approval-card.tsx`, `approvals.tsx`), `getApprovals`,
+  `decideApproval`, `getDownloadUrl` in `lib/core.ts`, `app/files/[id]/download/route.ts`.
+- Checked: `npm test` 40 passed (3 new), `tsc` and `eslint` clean. In the browser with a temporary client (real login): list,
+  empty note refused, request changes with note, approve with confirm, decided cards show name, date and note, both saved in
+  the database. Second decision via Core gave `409 already_decided`. Download route: unknown file 404, no cookie goes to /login.
+  Test rows removed.
+- Not checked: a real file download, 390 px width, light mode, `next build`.
+- Testing note: a cookie set from JavaScript cannot replace the httpOnly session cookie, so a browser that is already logged
+  in keeps its old session. Use `127.0.0.1` (needs `allowedDevOrigins` in `next.config.ts` while testing) or log out first.
+
+### 7 Dec 2026 (M3.3 [Core] Admin: files)
+
+- Core only. Project page has a Files section: upload (browser to bucket by signed URL), list both ways, download, delete own
+  uploads (bytes first, then row). Details in Core's PROGRESS. Not clicked through in a browser.
+
+### 7 Dec 2026 (M3.2 [Core] Admin: needs and approvals)
+
+- Built in Core: the project page has Approvals and What we need sections (add, edit, mark done, delete, see the client's
+  decision and note). Details in Core's PROGRESS. The optional file on an approval moved to M3.3.
+- Checked: `tsc`, `eslint`, `npm test` (67) and live database checks. Not clicked through in a browser.
+
+### 7 Dec 2026 (M3.1 [Core] Migration and storage)
+
+- Core only. Tables `needs`, `approvals`, `files` and private bucket `portal-files` (25 MB) are live; types updated.
+  Details in Core's PROGRESS. Decided approvals are locked by a database trigger. Storage objects are not removed when
+  rows are deleted: M3.3 and M4 must do that.
 
 ### 7 Dec 2026 (M2.8 Milestone 2 check)
 

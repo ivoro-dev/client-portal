@@ -135,3 +135,35 @@ export type ProjectUpdate = { id: string; body: string; publishedAt: string };
 
 export const getUpdates = (token: string, projectId: string) =>
   callCore<{ updates: ProjectUpdate[] }>(`/api/portal/projects/${encodeURIComponent(projectId)}/updates`, { token });
+
+export type ApprovalStatus = "pending" | "approved" | "changes_requested";
+export type PortalFile = {
+  id: string;
+  name: string;
+  sizeBytes: number;
+  mime: string;
+  uploadedBy: string;
+  createdAt: string;
+  needId: string | null;
+};
+export type Approval = {
+  id: string;
+  title: string;
+  details: string | null;
+  linkUrl: string | null;
+  file: PortalFile | null;
+  milestoneId: string | null;
+  status: ApprovalStatus;
+  clientNote: string | null;
+  decidedAt: string | null;
+  decidedBy: string | null;
+};
+
+export const getApprovals = (token: string, projectId: string) =>
+  callCore<{ approvals: Approval[] }>(`/api/portal/projects/${encodeURIComponent(projectId)}/approvals`, { token });
+
+export const decideApproval = (token: string, id: string, input: { decision: "approved" | "changes_requested"; note: string }) =>
+  callCore<{ approval: Approval }>(`/api/portal/approvals/${encodeURIComponent(id)}/decision`, { method: "POST", token, body: input });
+
+export const getDownloadUrl = (token: string, fileId: string) =>
+  callCore<{ url: string; expiresAt: string }>(`/api/portal/files/${encodeURIComponent(fileId)}/download`, { token });

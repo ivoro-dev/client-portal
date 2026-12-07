@@ -74,18 +74,19 @@ Goal: the client sees their project, its milestones with payment status, and pro
 
 Goal: the client approves work, sends what we need, and exchanges files.
 
-- [ ] **M3.1 [Core] Migration and storage**
+- [x] **M3.1 [Core] Migration and storage**
   Tables `needs`, `approvals`, `files`. Private Storage bucket `portal-files`, path
   `client/<clientId>/project/<projectId>/<fileId>-<safeName>`. Types updated.
-- [ ] **M3.2 [Core] Admin: needs and approvals**
+- [x] **M3.2 [Core] Admin: needs and approvals**
   Project page: add needs (title, details, due date), mark done. Request an approval (title, details, link,
   optional file, optional milestone). See the client's decision and note.
-- [ ] **M3.3 [Core] Admin: files**
+  (Optional file on an approval moved to M3.3: it needs the upload code.)
+- [x] **M3.3 [Core] Admin: files**
   Upload deliverables to a project, list all files both ways, download, delete own uploads.
-- [ ] **M3.4 [Core] API: needs, approvals, files**
+- [x] **M3.4 [Core] API: needs, approvals, files**
   Endpoints from PORTAL-API.md: list needs, mark need sent, list approvals, decide approval, upload URL,
   complete upload, download URL. Decision is final once made (409 on a second try). 25 MB limit.
-- [ ] **M3.5 [Portal] Approvals page**
+- [x] **M3.5 [Portal] Approvals page**
   Pending first. Approve, or Request changes with a required note. Confirm before sending. Decided ones show
   who decided and when.
 - [ ] **M3.6 [Portal] What we need page**

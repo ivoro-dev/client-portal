@@ -73,5 +73,17 @@ A client has at most one project, so `projects` holds zero or one item.
 | `POST /api/portal/files/:id/complete` | | `200 { file }` (status becomes ready) | `409 not_uploaded` |
 | `GET /api/portal/files/:id/download` | | `200 { url, expiresAt }` (signed, 5 minutes) | |
 
-The portal passes `uploadUrl` to the browser, which uploads straight to Supabase Storage, then the portal calls
+Details settled in M3.4:
+
+- A file is listed (and attached to a need or approval) only once `complete` has made it ready. `needs[].files` and
+  `approvals[].file` use the same file shape as `/files`; `file` is the first file attached to the approval, else null.
+- `decidedBy` is the display name of the person who decided. `note` is optional for `approved` (up to 2000
+  characters), required for `changes_requested`. Two decisions at once: one wins, the other gets `409`.
+- `POST /needs/:id/sent` on a need that is already `sent` answers `200` with the need; on `done` it answers `409 already_done`.
+- `complete` is only for the client's own uploads and answers `200` again if the file is already ready.
+- `upload-url`: `needId` is optional and must belong to the project; the browser PUTs the bytes to `uploadUrl` (no
+  extra headers). `token` is the Supabase upload token, only needed if the portal uses the Supabase client to upload.
+- Another client's project, need, approval or file is `404 not_found`, including for download.
+
+The portal passes `uploadUrl' to the browser, which uploads straight to Supabase Storage, then the portal calls
 `complete`. Files stuck in `pending` for over a day are cleaned up by Core (M4).
