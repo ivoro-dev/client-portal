@@ -1,33 +1,34 @@
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Bone, FormMessage } from "@/components/ui/form";
-import { AuthShell, Heading } from "@/features/auth/auth-shell";
-import { requireClient } from "@/features/auth/current";
-import { LogoutButton } from "@/features/auth/logout-button";
+import { endedPath } from "@/features/auth/flow";
+import { requireClient, sessionToken } from "@/features/auth/current";
+import { NoProject } from "@/features/projects/overview";
+import { PortalShell } from "@/features/projects/shell";
+import { getProjects } from "@/lib/core";
 
-// Placeholder until Milestone 2 sends the client straight to their project overview.
+// One client has one project, so login lands straight on its overview.
 export default function Home() {
   return (
-    <AuthShell>
-      <Suspense fallback={<Bone className="h-32" />}>
+    <PortalShell>
+      <Suspense fallback={<Bone className="h-96" />}>
         <Content />
       </Suspense>
-    </AuthShell>
+    </PortalShell>
   );
 }
 
 async function Content() {
   const state = await requireClient("home");
-  return (
-    <>
-      {"error" in state ? (
-        <FormMessage state={state} />
-      ) : (
-        <>
-          <Heading title={state.me.client.company ?? state.me.client.name}>Signed in as {state.me.user.displayName}</Heading>
-          <p className="text-sm text-body">Your project will appear here soon.</p>
-        </>
-      )}
-      <LogoutButton />
-    </>
-  );
+  if ("error" in state) return <FormMessage state={state} />;
+
+  const result = await getProjects((await sessionToken())!);
+  if (!result.ok) {
+    const ended = endedPath(result.error);
+    if (ended) redirect(ended);
+    return <FormMessage state={{ error: result.error.message }} />;
+  }
+  const project = result.data.projects[0];
+  if (project) redirect(`/p/${project.id}`);
+  return <NoProject />;
 }

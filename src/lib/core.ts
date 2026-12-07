@@ -91,3 +91,47 @@ export const logout = (token: string) => callCore<undefined>("/api/portal/auth/l
 
 export const changePasscode = (token: string, input: { current: string; next: string }) =>
   callCore<undefined>("/api/portal/auth/passcode", { method: "POST", token, body: input });
+
+export type ProjectStatus = "planning" | "active" | "paused" | "done";
+export type MilestoneStatus = "planned" | "in_progress" | "awaiting_approval" | "approved";
+export type PaymentStatus = "unpaid" | "invoiced" | "paid";
+export type ProjectSummary = { id: string; name: string; status: ProjectStatus };
+export type Milestone = {
+  id: string;
+  position: number;
+  title: string;
+  scope: string | null;
+  amountCents: number;
+  currency: string;
+  status: MilestoneStatus;
+  paymentStatus: PaymentStatus;
+  paymentUrl: string | null;
+  dueOn: string | null;
+  paidOn: string | null;
+};
+export type ProjectOverview = {
+  project: {
+    id: string;
+    name: string;
+    status: ProjectStatus;
+    phase: string | null;
+    nextStep: string | null;
+    startedOn: string | null;
+    targetDate: string | null;
+  };
+  currentMilestone: Milestone | null;
+  latestUpdate: { id: string; body: string; publishedAt: string } | null;
+  counts: { pendingApprovals: number; openNeeds: number };
+};
+
+export const getProjects = (token: string) => callCore<{ projects: ProjectSummary[] }>("/api/portal/projects", { token });
+export const getProject = (token: string, id: string) =>
+  callCore<ProjectOverview>(`/api/portal/projects/${encodeURIComponent(id)}`, { token });
+
+export const getMilestones = (token: string, projectId: string) =>
+  callCore<{ milestones: Milestone[] }>(`/api/portal/projects/${encodeURIComponent(projectId)}/milestones`, { token });
+
+export type ProjectUpdate = { id: string; body: string; publishedAt: string };
+
+export const getUpdates = (token: string, projectId: string) =>
+  callCore<{ updates: ProjectUpdate[] }>(`/api/portal/projects/${encodeURIComponent(projectId)}/updates`, { token });

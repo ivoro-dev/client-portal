@@ -42,7 +42,7 @@ Goal: a client can log in at the portal with a login Danish created in Core, and
   `/login`, `/welcome` (set new passcode), cookie `ivoro_portal`, `src/proxy.ts` sends logged-out visitors to
   `/login`, logout button. Clear messages for wrong details, lockout and disabled login.
   Done when: full flow works in the browser: login, forced passcode change, logout, login again.
-- [ ] **M1.8 [Both] Milestone 1 check**
+- [x] **M1.8 [Both] Milestone 1 check**
   Run the checks in PORTAL-API.md "Auth", click through on desktop and at 390 px wide, `tsc` and `eslint` clean
   in both apps. Write results in PROGRESS log.
 
@@ -50,22 +50,22 @@ Goal: a client can log in at the portal with a login Danish created in Core, and
 
 Goal: the client sees their project, its milestones with payment status, and progress updates.
 
-- [ ] **M2.1 [Core] Migration: projects, milestones, updates**
+- [x] **M2.1 [Core] Migration: projects, milestones, updates**
   Tables from PLAN (`projects.client_id` unique: one project per client), position ordering for milestones, money as integer cents. Types updated.
-- [ ] **M2.2 [Core] Admin: projects and milestones**
+- [x] **M2.2 [Core] Admin: projects and milestones**
   On the client page: add/edit the client's one project (status, phase, next step, dates). Project page: milestone editor
   (add, reorder, edit scope, amount, status, payment link, mark paid with date).
-- [ ] **M2.3 [Core] Admin: updates composer**
+- [x] **M2.3 [Core] Admin: updates composer**
   Write, edit, publish and unpublish updates on the project page.
-- [ ] **M2.4 [Core] API: projects, milestones, updates**
+- [x] **M2.4 [Core] API: projects, milestones, updates**
   `GET /api/portal/projects`, `GET /api/portal/projects/:id`, `.../milestones`, `.../updates`. Scoped to the
   session's client; another client's id returns 404.
-- [ ] **M2.5 [Portal] Overview**
+- [x] **M2.5 [Portal] Overview**
   Login goes straight to the client's project overview (no switcher). Overview:
   phase, next step, current milestone, latest update (approvals and needs show as "coming soon" until M3).
-- [ ] **M2.6 [Portal] Milestones and payments page**
+- [x] **M2.6 [Portal] Milestones and payments page**
   Each milestone with scope, status chip, amount, Pay button (opens `payment_url` in a new tab), Paid date.
-- [ ] **M2.7 [Portal] Updates page**
+- [x] **M2.7 [Portal] Updates page**
   Newest first, plain text with line breaks and links.
 - [ ] **M2.8 [Both] Milestone 2 check**
   Two test clients: A never sees B's projects (try B's ids directly). Mobile check, `tsc`/`eslint` clean.

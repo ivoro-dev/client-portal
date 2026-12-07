@@ -10,17 +10,17 @@ summary line each).
 | --- | --- |
 | Next.js 16.4.6 scaffold (port 3001), brand CSS from Core, placeholder home page | Done, installed, runs on 3001 |
 | Docs: PLAN, MILESTONES, PORTAL-API, this file | Done |
-| Milestone 1: Foundation and login | M1.1 to M1.7 done |
+| Milestone 1: Foundation and login | M1.1 to M1.8 done (Milestone 1 complete) |
 | `/login`, `/welcome`, logout, placeholder `/` | Done, checked in the browser |
 | UI kit, env check, Core client (`src/lib/core.ts`), `/dev/me` check page, `npm test` | Done |
-| Milestone 2: Projects, milestones and updates | Not started |
+| Milestone 2: Projects, milestones and updates | M2.1 to M2.7 done |
 | Milestone 3: Approvals, requests and files | Not started |
 | Milestone 4: Hardening and launch | Not started |
 | Git | Branch `portal-m1-auth`, no remote |
 
 ## Next task
 
-**M1.8 [Both] Milestone 1 check** (see `docs/MILESTONES.md`).
+**M2.8 [Both] Milestone 2 check** (see `docs/MILESTONES.md`).
 
 ## Handoff
 
@@ -33,6 +33,33 @@ Overwrite this section at every checkpoint (see CLAUDE.md). If a session ends mi
 - Open questions for Danish: none
 
 ## Log
+
+### 7 Dec 2026 (M2.7 updates page)
+
+- `/p/[projectId]/updates` lists published updates newest first (date plus text). Plain text with line breaks; web
+  addresses (http/https only) become links opening in a new tab; never HTML. Nav now has an Updates link. No contract change.
+- Code: `features/projects/linkify.ts` (pure splitter, tested), `updates.tsx`, `getUpdates` in `lib/core.ts`.
+- Checked: `npm test` 37 passed (4 new), `tsc` and `eslint` clean. Not checked in a browser or at 390 px; `next build` not run.
+
+### 6 Dec 2026 (M2.1 projects, milestones, updates tables, Core)
+
+- Core migration `20261206000000_portal_projects.sql` applied; 15 live checks passed. No contract change. Details in
+  Core's PROGRESS (currency default USD is a guess; reorder note for M2.2).
+
+### 6 Dec 2026 (M1.8 Milestone 1 check)
+
+- Core `npm test` 57 passed; `tsc` and `eslint` clean in Core and in the portal.
+- `tests/portal-auth.live.mjs` against the dev server and live database: all auth cases passed (right login, wrong
+  passcode, unknown username, 6th try locked, disabled, expired and revoked tokens, bad secret, passcode change
+  revokes other sessions, per-IP limit). Test rows removed.
+- Browser (temporary client, removed after): logged-out `/` goes to `/login`; login, forced `/welcome` change, home,
+  logout back to `/login` all worked. At 390 px (measured in a 390 px iframe, since the window would not resize)
+  `/login` and `/` have no sideways overflow.
+- Not re-checked this session (done in M1.7): wrong-details, lockout and disabled messages in the UI, `/welcome` at
+  390 px. The last step (log in again with the new passcode) was stopped by Danish, so it is untested in the browser.
+- Seen: the very first login after starting the dev servers showed "Something went wrong" (Core's first login took
+  10 s to compile; the portal's call gave up and the retry worked). Dev cold start only; may matter at deploy (M4.4).
+  The Next dev badge also showed "1 Issue" on `/login`; not looked at.
 
 ### 6 Dec 2026 (M1.7 login, first-login passcode, logout)
 
