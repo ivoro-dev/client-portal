@@ -13,14 +13,14 @@ summary line each).
 | Milestone 1: Foundation and login | M1.1 to M1.8 done (Milestone 1 complete) |
 | `/login`, `/welcome`, logout, placeholder `/` | Done, checked in the browser |
 | UI kit, env check, Core client (`src/lib/core.ts`), `/dev/me` check page, `npm test` | Done |
-| Milestone 2: Projects, milestones and updates | M2.1 to M2.7 done |
+| Milestone 2: Projects, milestones and updates | M2.1 to M2.8 done (Milestone 2 complete) |
 | Milestone 3: Approvals, requests and files | Not started |
 | Milestone 4: Hardening and launch | Not started |
 | Git | Branch `portal-m1-auth`, no remote |
 
 ## Next task
 
-**M2.8 [Both] Milestone 2 check** (see `docs/MILESTONES.md`).
+**M3.1 [Core] Migration and storage** (see `docs/MILESTONES.md`).
 
 ## Handoff
 
@@ -33,6 +33,16 @@ Overwrite this section at every checkpoint (see CLAUDE.md). If a session ends mi
 - Open questions for Danish: none
 
 ## Log
+
+### 7 Dec 2026 (M2.8 Milestone 2 check)
+
+- Core: `npm test` 67 passed; `tsc` and `eslint` clean; `tests/portal-projects.live.mjs` all 12 checks passed against the
+  dev server and live database (A gets 404 on B's project, milestones and updates; drafts hidden; bad secret/token 401).
+- Portal in the browser (two temporary clients, A's session): A's overview, milestones and updates load; B's id gives the
+  404 page and no B text. At 390 px (iframe) all three pages have no sideways scroll. Portal `npm test` 37 passed, `tsc`
+  and `eslint` clean. Test rows removed.
+- Found and fixed: update dates were not shown (`Card` hides `description` without a title). Date now rendered in `updates.tsx`.
+- Not checked: light mode, a real phone, the Pay button click, `next build`.
 
 ### 7 Dec 2026 (M2.7 updates page)
 

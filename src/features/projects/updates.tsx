@@ -11,7 +11,8 @@ export function Updates({ updates }: { updates: ProjectUpdate[] }) {
         <EmptyState title="No updates yet">We will post a short note here as work moves.</EmptyState>
       ) : (
         updates.map((u) => (
-          <Card key={u.id} description={formatDate(u.publishedAt)}>
+          <Card key={u.id}>
+            <p className="mb-2 text-xs text-muted">{formatDate(u.publishedAt)}</p>
             <UpdateBody body={u.body} />
           </Card>
         ))

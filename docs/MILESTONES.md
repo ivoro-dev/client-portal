@@ -67,7 +67,7 @@ Goal: the client sees their project, its milestones with payment status, and pro
   Each milestone with scope, status chip, amount, Pay button (opens `payment_url` in a new tab), Paid date.
 - [x] **M2.7 [Portal] Updates page**
   Newest first, plain text with line breaks and links.
-- [ ] **M2.8 [Both] Milestone 2 check**
+- [x] **M2.8 [Both] Milestone 2 check**
   Two test clients: A never sees B's projects (try B's ids directly). Mobile check, `tsc`/`eslint` clean.
 
 ## Milestone 3: Approvals, requests and files
