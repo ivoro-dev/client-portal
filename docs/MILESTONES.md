@@ -100,21 +100,21 @@ Goal: the client approves work, sends what we need, and exchanges files.
 
 Goal: safe, polished, live at portal.ivoro.dev, ready for the first real client.
 
-- [ ] **M4.1 [Both] Security pass**
+- [x] **M4.1 [Both] Security pass**
   Go through every `/api/portal/*` route: secret check, session check, client scope, input validation, size
   limits. Security headers on the portal (CSP, frame-ancestors none, no-referrer). Sessions revoked on passcode
   reset and disable. Write the test list and results in PROGRESS.
-- [ ] **M4.2 [Core] Activity view**
+- [x] **M4.2 [Core] Activity view**
   On the client page: recent `portal_events` (logins, approvals, uploads), so Danish sees what the client did.
-- [ ] **M4.3 [Portal] Polish pass**
+- [x] **M4.3 [Portal] Polish pass**
   Empty states, skeletons, error toasts, 390 px mobile, keyboard use, `/help` page with plain instructions.
 - [ ] **M4.4 [Both] Deploy**
   Core must run as one instance (its login limits queue in memory), or move those counts into the database first.
   Portal deployed (same host as Core), domain `portal.ivoro.dev`, env set on both, production smoke test with a
   test client, then delete the test client.
-- [ ] **M4.5 [Core] Onboarding kit**
+- [x] **M4.5 [Core] Onboarding kit**
   A Copy button in Core that builds the welcome message (portal link + username; passcode sent separately).
-- [ ] **M4.6 [Both] Demo client and close-out**
+- [x] **M4.6 [Both] Demo client and close-out**
   A clearly labelled **demo** client with made-up sample data for sales calls (never shown as a real client).
   Update both apps' PROGRESS files, mark v1 done, move leftovers to PLAN backlog.
 

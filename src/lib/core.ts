@@ -10,7 +10,7 @@ export type CoreResult<T> = { ok: true; data: T } | { ok: false; error: CoreErro
 
 export type Me = {
   user: { displayName: string; username: string; mustChangePasscode: boolean };
-  client: { name: string; company: string | null };
+  client: { name: string; company: string | null; isDemo: boolean };
 };
 export type Login = { token: string; expiresAt: string; mustChangePasscode: boolean };
 

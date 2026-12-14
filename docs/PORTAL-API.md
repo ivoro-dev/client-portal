@@ -30,7 +30,7 @@ Error shape:
 | --- | --- | --- | --- |
 | `POST /api/portal/auth/login` | `{ username, passcode }` | `200 { token, expiresAt, mustChangePasscode }` | `401 wrong_details`, `423 locked` (`retryAt`), `401 disabled`, `429 rate_limited` |
 | `POST /api/portal/auth/logout` | none | `204` (revokes this session) | `401 no_session` |
-| `GET /api/portal/me` | none | `200 { user: { displayName, username, mustChangePasscode }, client: { name, company } }` | `401` |
+| `GET /api/portal/me` | none | `200 { user: { displayName, username, mustChangePasscode }, client: { name, company, isDemo } }` | `401` |
 | `POST /api/portal/auth/passcode` | `{ current, next }` | `204` (other sessions revoked) | `401 wrong_details`, `423 locked` (`retryAt`), `400 weak_passcode` |
 
 Rules: username is trimmed and lowercased. Passcode at least 10 characters. 5 wrong tries lock the username for

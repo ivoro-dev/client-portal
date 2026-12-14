@@ -128,7 +128,7 @@ test("a session that ended sends the client to login", async () => {
 
 const me = (mustChangePasscode: boolean): Me => ({
   user: { displayName: "A", username: "a", mustChangePasscode },
-  client: { name: "C", company: null },
+  client: { name: "C", company: null, isDemo: false },
 });
 const ok = (must: boolean): CoreResult<Me> => ({ ok: true, data: me(must) });
 const err = (status: number, code: string): CoreResult<Me> => ({ ok: false, error: { status, code, message: "msg" } });

@@ -22,7 +22,7 @@ beforeEach(() => {
 });
 afterEach(() => mock.restoreAll());
 
-const me = { user: { displayName: "A", username: "a", mustChangePasscode: false }, client: { name: "C", company: null } };
+const me = { user: { displayName: "A", username: "a", mustChangePasscode: false }, client: { name: "C", company: null, isDemo: false } };
 
 test("sends the secret and the session token, uncached and without following redirects", async () => {
   coreAnswers(() => Response.json(me));

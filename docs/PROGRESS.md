@@ -20,7 +20,7 @@ summary line each).
 
 ## Next task
 
-**M4.1 [Both] Security pass** (see `docs/MILESTONES.md`).
+**M4.4 [Both] Deploy** (mostly ops; also the single-instance rule and a production CSP check; see `docs/MILESTONES.md`).
 
 ## Handoff
 
@@ -33,6 +33,31 @@ Overwrite this section at every checkpoint (see CLAUDE.md). If a session ends mi
 - Open questions for Danish: none
 
 ## Log
+
+### 8 Dec 2026 (M4.6, demo client)
+
+- The portal shows "Demo account. Everything here is sample data." on every page when `/me` says `client.isDemo` (`DemoBanner` in the shell; `meOnce` shares one
+  `/me` call per request with the page gate). `Me` type and test fixtures updated. `tsc` and `eslint` clean, `npm test` 43 passed. Core side in Core's PROGRESS.
+- Not looked at in a browser (needs the demo client created in Core first).
+- v1 is **not** marked done: M4.4 (deploy) is still open. Leftovers listed in PLAN "Not in v1".
+
+### 7 Dec 2026 (M4.3, polish pass)
+
+- Added: `/help` (plain instructions per page, in the header next to Log out), `error.tsx` (plain "Something went wrong" with Try again, no
+  details shown), `not-found.tsx`, a skip-to-content link, `<main id="main">`, the current nav item marked (`aria-current`, `NavLinks` client
+  component), bigger tap targets in the nav, the wordmark links home.
+- Already in place and left alone: skeletons (every page has a Suspense fallback), empty states on each list, inline `role="alert"` errors for
+  actions (a toast for these would hide on the next tap; kept inline), focus ring in `globals.css`.
+- Checks: `tsc` and `eslint` clean, `npm test` 43 passed; `/help` redirects to login when logged out. **Not looked at in a browser**: 390 px width,
+  keyboard walk-through, light mode, the error and 404 pages. Do with the milestone click-through.
+- Help text states facts from the code (10 character passcode, 5 tries and 15 minutes, 25 MB, 5 minute download links); change it if those change.
+
+### 7 Dec 2026 (M4.1, security pass)
+
+- `next.config.ts` now sends security headers on every page: CSP (`frame-ancestors 'none'`, `connect-src` allows `https://*.supabase.co` for the
+  signed upload PUT), `Referrer-Policy: no-referrer`, `nosniff`, `X-Frame-Options: DENY`, Permissions-Policy, HSTS in production, no `X-Powered-By`.
+  Seen with `curl -I` on the dev server; `tsc` clean. Not yet checked: production mode, and a browser run to confirm the CSP blocks nothing (do in M4.4).
+- Core side of the pass (routes audited, body-size check, test results) is in Core's PROGRESS.
 
 ### 7 Dec 2026 (M3.8, Milestone 3 check)
 
